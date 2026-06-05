@@ -1,0 +1,436 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background: #080000;
+  font-family: 'Cormorant Garamond', serif;
+  color: #FFF8F0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+canvas {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─ EKRAN 1: Ruža ─ */
+#screen-rose {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: opacity 0.8s ease;
+}
+
+#screen-rose.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rose-wrap {
+   position: relative;
+  width: 220px;
+  height: 220px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rose-wrap svg {
+  width: 200px;
+  height: 200px;
+  filter: drop-shadow(0 0 18px rgba(180,0,30,0.7)) drop-shadow(0 0 40px rgba(180,0,30,0.35));
+  transition: transform 0.3s ease, filter 0.3s;
+}
+
+.rose-wrap:active svg { 
+  transform: scale(1.08);
+}
+
+.rose-wrap::before {
+  content: '';
+  position: absolute;
+  width: 250px; height: 250px;
+  border-radius: 50%;
+  border: 1px solid rgba(212,175,55,0.15);
+  animation: ringPulse 3s ease-in-out infinite;
+}
+.rose-wrap::after {
+  content: '';
+  position: absolute;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  border: 1px solid rgba(212,175,55,0.07);
+  animation: ringPulse 3s ease-in-out infinite 1s;
+}
+
+@keyframes ringPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.4; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+.prompt {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65em;
+  letter-spacing: 0.28em;
+  color: #D4AF37;
+  opacity: 0.75;
+  margin-top: 24px;
+  text-transform: uppercase;
+  animation: breathe 2.5s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.85; }
+}
+
+/* ── EKRAN 0: Poklon kutija ── */
+#screen-gift {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: opacity 0.9s ease;
+}
+
+#screen-gift.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gift-wrap {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.gift-box {
+  width: 180px;
+  height: 160px;
+  background: linear-gradient(145deg, #8B0000, #5a0010);
+  border-radius: 6px;
+  position: relative;
+  box-shadow: 0 8px 40px rgba(180,0,30,0.5), 0 0 80px rgba(180,0,30,0.15);
+  transition: transform 0.3s;
+}
+
+.gift-wrap:active .gift-box { transform: scale(0.97); }
+
+.gift-box::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: 0;
+  transform: translateX(-50%);
+  width: 22px; height: 100%;
+  background: linear-gradient(90deg, #b8962e, #D4AF37, #b8962e);
+  border-radius: 3px;
+}
+
+.gift-box::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0;
+  transform: translateY(-50%);
+  width: 100%; height: 22px;
+  background: linear-gradient(180deg, #b8962e, #D4AF37, #b8962e);
+  border-radius: 3px;
+}
+
+.gift-lid {
+  width: 196px;
+  height: 36px;
+  background: linear-gradient(145deg, #a00010, #700010);
+  border-radius: 6px 6px 3px 3px;
+  position: relative;
+  box-shadow: 0 -2px 12px rgba(180,0,30,0.3);
+  transition: transform 0.7s cubic-bezier(0.34,1.4,0.64,1), opacity 0.7s;
+  transform-origin: bottom center;
+  z-index: 2;
+}
+
+.gift-lid::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: 0; 
+  transform: translateX(-50%);
+  width: 22px; height: 100%;
+  background: linear-gradient(90deg, #b8962e, #D4AF37, #b8962e);
+  border-radius: 3px;
+}
+
+.gift-lid.open {
+  transform: rotateX(-130deg) translateY(-10px);
+  opacity: 0;
+}
+
+.gift-bow {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 36px;
+  z-index: 3;
+}
+
+.bow-left, .bow-right {
+  position: absolute;
+  width: 30px; height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D4AF37, #8B6914);
+  top: 4px;
+}
+
+.bow-left { left: 2px; transform: rotate(-30deg); }
+.bow-right { right: 2px; transform: rotate(30deg); }
+
+.bow-center {
+  position: absolute;
+  width: 14px; height: 14px;
+  background: #D4AF37;
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  box-shadow: 0 0 8px rgba(212,175,55,0.6);
+}
+
+.gift-label {
+  position: absolute;
+  bottom: 18px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,248,230,0.92);
+  color: #3a1a00;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.85em;
+  white-space: nowrap;
+  padding: 5px 12px;
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ── EKRAN 0b: Meda (POPRAVLJEN) ── */
+#screen-teddy {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: opacity 0.8s ease;
+}
+#screen-teddy.hidden { opacity: 0; pointer-events: none; }
+
+.teddy-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Animacija lebdenja mede */
+.teddy-svg {
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+  animation: teddyFloat 3s ease-in-out infinite;
+}
+
+@keyframes teddyFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* SAVRŠENO CENTRIRANA SLIKA NA STOMAKU */
+.teddy-photo {
+  position: absolute;
+  top: 58%; /* Tačno na sredini tela mede */
+  left: 50%;
+  transform: translate(-50%, -50%); /* Centriranje po osama */
+  width: 75px; /* Veličina prilagođena stomaku */
+  height: 75px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #D4AF37; /* Zlatni okvir */
+  box-shadow: 0 0 15px rgba(212,175,55,0.6);
+  z-index: 5; /* Iznad tela, ispod ruku/ruže */
+  pointer-events: none;
+  background: #000; /* Pozadina dok se slika ne učita */
+}
+
+.teddy-container {
+  position: relative;
+  cursor: pointer;
+  width: 180px;
+  height: 220px;
+  transition: transform 0.3s;
+}
+.teddy-container:active {
+  transform: scale(0.95);
+}
+
+/* Ruža koju meda pruža */
+.teddy-rose {
+  position: absolute;
+  top: 58%; /* Isti nivo kao slika */
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.4) rotate(-10deg);
+  opacity: 0;
+  transition: opacity 0.5s 0.35s, transform 0.65s 0.35s cubic-bezier(0.34,1.4,0.64,1);
+  z-index: 6; /* Iznad slike kada se pojavi */
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+.teddy-container.giving .teddy-rose {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.2) rotate(0deg); /* Malo veća kad se pruži */
+}
+
+.teddy-prompt {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65em;
+  letter-spacing: 0.28em;
+  color: #D4AF37;
+  text-transform: uppercase;
+  animation: breathe 2.5s ease-in-out infinite;
+  margin-top: 4px;
+  transition: opacity 0.5s;
+}
+
+.gift-prompt {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65em;
+  letter-spacing: 0.28em;
+  color: #D4AF37;
+  margin-top: 32px;
+  text-transform: uppercase;
+  animation: breathe 2.5s ease-in-out infinite;
+}
+ 
+/* ── EKRAN 2: Poruka ── */
+#screen-msg {
+  display: none;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.bg-rose {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 340px;
+  height: 340px;
+  opacity: 0.18;
+  filter: blur(3px) drop-shadow(0 0 40px rgba(200,0,30,0.5));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bg-rose svg {
+  width: 100%;
+  height: 100%;
+}
+
+.scroll-content {
+  position: relative;
+  z-index: 2;
+  padding: 60px 24px 80px;
+  max-width: 500px;
+  margin: 0 auto;
+  animation: fadeUp 1.4s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.divider {
+  width: 50px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+  margin: 20px auto;
+}
+
+.scroll-content p {
+  font-size: 1.12em;
+  line-height: 1.9;
+  color: #e8d8c8;
+  font-weight: 300;
+  text-align: center;
+  margin-bottom: 0.5em;
+}
+
+.scroll-content p strong {
+  font-family: 'Cinzel', serif;
+  color: #D4AF37;
+  font-size: 1.1em;
+  letter-spacing: 0.08em;
+}
+
+.scroll-content .signature {
+  margin-top: 20px;
+  font-style: italic;
+  color: rgba(255,248,240,0.55);
+  font-size: 1em;
+}
+
+.card-frame {
+  border: 1px solid rgba(212,175,55,0.2);
+  border-radius: 2px;
+  padding: 36px 32px;
+  position: relative;
+  background: rgba(8,0,0,0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.card-frame::before, .card-frame::after,
+.corner-tr, .corner-bl {
+  content: '';
+  position: absolute;
+  width: 32px; height: 32px;
+  border-color: rgba(212,175,55,0.4);
+  border-style: solid;
+}
+.card-frame::before { top: 8px; left: 8px; border-width: 1px 0 0 1px; }
+.card-frame::after { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
+.corner-tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; }
+.corner-bl { bottom: 8px; left: 8px; border-width: 0 0 1px 1px; }
+
+.reopen-btn {
+  display: block;
+  margin: 32px auto 0;
+  padding: 10px 30px;
+  background: transparent;
+  border: 1px solid rgba(212,175,55,0.45);
+  border-radius: 1px;
+  cursor: pointer;
+  font-family: 'Cinzel', serif;
+  font-size: 0.6em;
+  letter-spacing: 0.22em;
+  color: #D4AF37;
+  text-transform: uppercase;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.reopen-btn:hover {
+  background: rgba(212,175,55,0.08);
+  border-color: #D4AF37;
+}

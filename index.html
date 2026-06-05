@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digitalna Ruža – Rođendanska čestitka</title>
+  <!-- Fontovi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+  <!-- Stilovi -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <!-- EKRAN 0: Poklon kutija -->
+  <div id="screen-gift">
+    <div class="gift-wrap" id="giftBtn">
+      <div class="gift-lid" id="giftLid">
+        <div class="gift-bow">
+          <div class="bow-left"></div>
+          <div class="bow-right"></div>
+          <div class="bow-center"></div>
+        </div>
+      </div>
+      <div class="gift-box">
+        <div class="gift-label">Za jednu Malu garavu 🤍</div>
+      </div>
+    </div>
+    <div class="gift-prompt">Dodirni poklon</div>
+  </div>
+
+  <!-- EKRAN 0b: Meda (POPRAVLJEN) -->
+  <div id="screen-teddy">
+    <div class="teddy-stage">
+      <div class="teddy-container" id="teddyBtn">
+        <!-- Detaljniji SVG Meda -->
+        <svg viewBox="0 0 200 240" width="180" height="220" class="teddy-svg">
+          <!-- Uši -->
+          <circle cx="55" cy="55" r="22" fill="#6D4C41"/>
+          <circle cx="55" cy="55" r="12" fill="#A1887F"/>
+          <circle cx="145" cy="55" r="22" fill="#6D4C41"/>
+          <circle cx="145" cy="55" r="12" fill="#A1887F"/>
+          
+          <!-- Telo -->
+          <ellipse cx="100" cy="150" rx="65" ry="75" fill="#795548"/>
+          <ellipse cx="100" cy="150" rx="40" ry="50" fill="#8D6E63" opacity="0.6"/>
+          
+          <!-- Glava -->
+          <circle cx="100" cy="70" r="55" fill="#795548"/>
+          
+          <!-- Njuška -->
+          <ellipse cx="100" cy="85" rx="25" ry="18" fill="#D7CCC8"/>
+          <path d="M92 80 Q100 88 108 80" stroke="#3E2723" stroke-width="2" fill="none"/>
+          <ellipse cx="100" cy="78" rx="8" ry="5" fill="#3E2723"/>
+          
+          <!-- Oči -->
+          <circle cx="80" cy="60" r="6" fill="#212121"/>
+          <circle cx="82" cy="58" r="2" fill="#FFFFFF"/>
+          <circle cx="120" cy="60" r="6" fill="#212121"/>
+          <circle cx="122" cy="58" r="2" fill="#FFFFFF"/>
+          
+          <!-- Ruke (pozadina za ružu) -->
+          <ellipse cx="45" cy="140" rx="18" ry="25" fill="#795548" transform="rotate(20 45 140)"/>
+          <ellipse cx="155" cy="140" rx="18" ry="25" fill="#795548" transform="rotate(-20 155 140)"/>
+          
+          <!-- Stopala -->
+          <ellipse cx="70" cy="215" rx="20" ry="12" fill="#795548"/>
+          <ellipse cx="130" cy="215" rx="20" ry="12" fill="#795548"/>
+        </svg>
+
+        <!-- Slika koja se savršeno centrira na stomak -->
+        <!-- ZAMENI 'tvoja-slika.jpg' SA PRAVIM IMENOM TVOJE SLIKE -->
+        <img src="WhatsApp Image 2026-06-05 at 14.53.31.jpeg" alt="Naša slika" class="teddy-photo"> 
+
+        <!-- Ruža koju drži (pojavljuje se na klik) -->
+        <div class="teddy-rose">
+           <svg viewBox="0 0 100 100" width="50" height="50">
+             <path d="M50 20 C30 0, 0 20, 10 50 C20 80, 50 90, 50 90 C50 90, 80 80, 90 50 C100 20, 70 0, 50 20 Z" fill="#C41E3A"/>
+             <path d="M50 30 C40 25, 25 35, 30 55 C35 75, 50 80, 50 80 C50 80, 65 75, 70 55 C75 35, 60 25, 50 30 Z" fill="#900010"/>
+           </svg>
+        </div>
+      </div>
+      <div class="teddy-prompt" id="teddyPrompt">Klikni na medu</div>
+    </div>
+  </div>
+
+  <!-- EKRAN 1: Ruža -->
+  <div id="screen-rose">
+    <div class="rose-wrap" id="roseBtn">
+      <svg viewBox="0 0 100 100">
+        <path d="M50 15 C30 0, 0 20, 10 50 C20 80, 50 95, 50 95 C50 95, 80 80, 90 50 C100 20, 70 0, 50 15 Z" fill="#C41E3A"/>
+        <path d="M50 25 C40 20, 25 30, 30 50 C35 70, 50 80, 50 80 C50 80, 65 70, 70 50 C75 30, 60 20, 50 25 Z" fill="#A00010"/>
+      </svg>
+    </div>
+    <div class="prompt">Klikni na Srce</div>
+  </div>
+
+  <!-- EKRAN 2: Poruka -->
+  <div id="screen-msg">
+    <div class="bg-rose">
+      <svg viewBox="0 0 100 100">
+        <path d="M50 15 C30 0, 0 20, 10 50 C20 80, 50 95, 50 95 C50 95, 80 80, 90 50 C100 20, 70 0, 50 15 Z" fill="#C41E3A"/>
+      </svg>
+    </div>
+    <div class="scroll-content">
+      <div class="card-frame">
+        <div class="corner-tr"></div>
+        <div class="corner-bl"></div>
+        <p>Danas je tvoj dan.</p>
+        <p>Ali postoje ljudi koji ne postaju važni samo u posebnim danima nego u svima koji dolaze posle.</p>
+        <div class="divider"></div>
+        <p>Naša pesma mi uvek dođe kao tiha misao.<br>Ptico moja, beli labude.</p>
+        <p>Ne kao rečenica. Više kao osećaj koji ostane.</p>
+        <p>Ne znam da li sam ikada znao da objasnim neke stvari kako treba. Ali znam ovo:</p>
+        <p>neki ljudi ne ostaju u životu zato što moraju <br> nego zato što jednostavno pripadaju tu.</p>
+        <p>Ti si jedna od tih.</p>
+        <div class="divider"></div>
+        <p>I bez obzira na sve što dolazi, i bez obzira na to kako se stvari menjaju,<br>ja ću biti tu za tebe.</p>
+        <p>Ne glasno. Ne nametljivo.<br>Samo stabilno. Stvarno. Prisutan.</p>
+        <div class="divider"></div>
+        <p><strong>Srećan Rodjendan. <br> Ptičice moja  ️<br> 🦢</strong></p>
+        <p>Želim ti mir u glavi, laganost u srcu i ljude koji te razumeju bez objašnjenja.</p>
+        <p class="signature">Sa posebnom emocijom,<br>Tvoja Ptičica 🕊️🤍</p>
+      </div>
+      <button class="reopen-btn" id="reopenBtn">✦ Zatvori ✦</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
